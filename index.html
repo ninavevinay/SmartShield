@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartShield - Smart Human Safety & Emergency Alert System</title>
+
+  <!-- Typography: Inter & Roboto Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Design System & Layout -->
+  <link rel="stylesheet" href="css/material-theme.css?v=100">
+  <link rel="stylesheet" href="css/app.css?v=100">
+</head>
+<body>
+
+  <!-- Outer Viewport & Control Bar -->
+  <div class="app-viewport-wrapper" id="appViewport">
+    
+    <!-- Top Controller Buttons (Desktop & Preview Mode) -->
+    <div class="device-controls-bar">
+      <button class="device-control-btn" onclick="window.app.toggleFrameMode()">
+        📱 Frame / Fullscreen
+      </button>
+      <button class="device-control-btn" onclick="window.app.toggleTheme()">
+        🌙/☀️ Theme
+      </button>
+    </div>
+
+    <!-- Phone Frame / App Shell Container -->
+    <div class="device-frame">
+
+      <!-- Top Hardware Telemetry Status Bar -->
+      <header class="status-bar-top">
+        <div class="top-bar-system">
+          <span>ESP32-SmartShield-01</span>
+          <span>10:48 AM</span>
+        </div>
+
+        <div class="system-status-pills">
+          <div class="status-pill connected" title="BLE Connection Status">
+            <span class="status-dot pulsing"></span> BLE Connected
+          </div>
+          <div class="status-pill active" title="LoRa Mesh Radio">
+            LoRa 915MHz
+          </div>
+          <div class="status-pill" title="GPS Satellites">
+            GPS 3D Lock (12 SAT)
+          </div>
+          <div class="status-pill" title="Battery Percentage">
+            🔋 88%
+          </div>
+        </div>
+
+        <div class="top-app-bar">
+          <button class="icon-btn" onclick="window.app.toggleDrawer()" title="Open Side Drawer Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="top-app-title" id="appTitle">
+            SmartShield
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="icon-btn" id="backToDashBtn" onclick="window.app.setScreen('dashboard')" title="Return to Main Dashboard" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button class="icon-btn" onclick="window.app.setScreen('notifications')" title="Notifications Feed">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Screen Dynamic Viewport Container -->
+      <main class="screen-container" id="screenContent">
+        <!-- Rendered by JS router -->
+      </main>
+
+      <!-- Bottom MD3 Navigation Bar -->
+      <nav class="bottom-nav-bar">
+        <button class="nav-item active" data-screen="dashboard" onclick="window.app.setScreen('dashboard')">
+          <div class="nav-icon-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          Home
+        </button>
+
+        <button class="nav-item" data-screen="personal-chat" onclick="window.app.setScreen('personal-chat')">
+          <div class="nav-icon-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          Chats
+        </button>
+
+        <!-- Floating SOS Action Center FAB -->
+        <button class="fab-sos" onclick="window.app.setScreen('emergency-sos')" title="Trigger Emergency SOS Beacon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+
+        <button class="nav-item" data-screen="offline-map" onclick="window.app.setScreen('offline-map')">
+          <div class="nav-icon-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          Map
+        </button>
+
+        <button class="nav-item" data-screen="settings" onclick="window.app.setScreen('settings')">
+          <div class="nav-icon-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Side Navigation Drawer Modal (Categorized Full Menu) -->
+      <div class="nav-drawer" id="navDrawer" onclick="window.app.toggleDrawer()">
+        <div class="drawer-content" onclick="event.stopPropagation()">
+          <div class="drawer-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0084FF; display: flex; align-items: center; justify-content: center; color: white;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="drawer-title" style="font-size: 16px; font-weight: 800; color: white;">SmartShield</div>
+                <div style="font-size: 11px; color: #64748B;">Offline Safety. Always Connected.</div>
+              </div>
+            </div>
+            <button class="icon-btn" onclick="window.app.toggleDrawer()" title="Close Drawer" style="background: none; border: none; color: #64748B;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="drawer-menu-list">
+            
+            <div class="drawer-section-title">NETWORK</div>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('mesh-radar')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              Mesh Radar
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('nearby-users')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Nearby Users
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('route-viz-screen')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Route Visualizer
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('ble-pairing')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg>
+              BLE Pairing
+            </button>
+
+            <div class="drawer-section-title">COMMUNICATION</div>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('personal-chat')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Chats
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('group-chat')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              Group Chat
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('broadcast')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              Broadcast
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('message-history')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Message History
+            </button>
+
+            <div class="drawer-section-title">SAFETY</div>
+            <button class="drawer-menu-item emergency" onclick="window.app.setScreen('emergency-sos')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Emergency SOS
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('rescue-team')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Rescue Teams
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('incident-report')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Incident Reports
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('notifications')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Notifications
+            </button>
+
+            <div class="drawer-section-title">DEVICE</div>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('health-dashboard')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Health Dashboard
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('device-status')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+              Device Status
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('live-gps')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/></svg>
+              Live GPS
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('admin-diagnostics')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              Diagnostics
+            </button>
+            <button class="drawer-menu-item" onclick="window.app.setScreen('about')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              About
+            </button>
+
+            <div style="border-top: 1px solid #1E2D4A; margin: 12px 0 8px;"></div>
+
+            <button class="drawer-menu-item" onclick="window.app.toggleTheme()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              Toggle theme
+            </button>
+
+            <button class="drawer-menu-item" onclick="window.app.setScreen('splash')" style="color: #EF4444;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ES6 App Controller -->
+  <script type="module" src="js/app.js?v=100"></script>
+</body>
+</html>
